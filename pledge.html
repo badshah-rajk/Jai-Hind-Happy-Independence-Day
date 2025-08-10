@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pledge Wall — Independence Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff8e1,#e8f5e9);position:relative
+    }
+    h1{font-family:'Dancing Script',cursive;color:#138808;font-size:2.4rem;margin-bottom:.5rem;z-index:2}
+    p{color:#ff9933;margin-bottom:1.6rem;z-index:2}
+    .flag{
+      position:absolute;width:56px;height:36px;cursor:pointer;z-index:1;animation:float 7s ease-in-out infinite
+    }
+    .flag img{width:100%;height:100%;object-fit:contain}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+    .bubble{
+      position:absolute;background:rgba(255,255,255,0.95);padding:8px 12px;border-radius:20px;color:#0b6623;
+      box-shadow:0 6px 16px rgba(0,0,0,.08);white-space:nowrap;animation:rise 12s linear forwards
+    }
+    @keyframes rise{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-120vh);opacity:0}}
+    .popup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:white;padding:1.2rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);display:none;z-index:50}
+    .popup input{width:100%;padding:.5rem;border-radius:8px;border:1px solid #ddd;margin-bottom:.85rem}
+    .popup button{background:linear-gradient(90deg,#138808,#ff9933);color:#fff;padding:.5rem .9rem;border-radius:8px;border:0;cursor:pointer}
+    .continue{display:none;margin-top:1.6rem;z-index:2}
+    .continue a{background:linear-gradient(90deg,#138808,#ff9933);color:white;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:600}
+    footer{position:fixed;bottom:8px;font-size:.85rem;color:rgba(0,0,0,.45);font-style:italic;right:12px}
+  </style>
+</head>
+<body>
+  <h1>Pledge Wall</h1>
+  <p>Click a flag and pledge something for the nation — your promise will float like hope.</p>
+
+  <!-- popup -->
+  <div class="popup" id="popup">
+    <div style="margin-bottom:.5rem;font-weight:600">Write your pledge ✍️</div>
+    <input id="pledgeInput" maxlength="80" placeholder="I pledge to..." />
+    <div style="text-align:right"><button onclick="submitPledge()">Add</button></div>
+  </div>
+
+  <a class="continue" id="cont" href="last.html">Continue to Celebration 🎆</a>
+  <footer>Made with ❤️ by <span style="color:#e65100">RAJ KUMAR</span></footer>
+
+<!-- Replace the floating flag creation loop in pledge.html with this -->
+<script>
+  const popup = document.getElementById('popup');
+  const input = document.getElementById('pledgeInput');
+  const cont = document.getElementById('cont');
+  let added=false;
+
+  // create floating flag images
+  for(let i=0;i<9;i++){
+    const el=document.createElement('div');
+    el.className='flag';
+    el.style.left = (5 + Math.random()*85) +'%';
+    el.style.top  = (10 + Math.random()*75) +'%';
+    el.style.animationDelay = (Math.random()*5)+'s';
+    el.innerHTML = '<img src="flag.png" alt="Indian Flag" />';
+    el.addEventListener('click', ()=>{
+      popup.style.display='block';
+      input.value='';
+      input.focus();
+    });
+    document.body.appendChild(el);
+  }
+
+  function submitPledge(){
+    const t = input.value.trim();
+    if(!t) return;
+    createBubble(t);
+    popup.style.display='none';
+    added=true;
+    cont.style.display='inline-block';
+  }
+
+  function createBubble(text){
+    const b=document.createElement('div');
+    b.className='bubble';
+    b.textContent=text;
+    b.style.left=(5+Math.random()*75)+'%';
+    b.style.top='92%';
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),12000);
+  }
+</script>
+
+</body>
+</html>

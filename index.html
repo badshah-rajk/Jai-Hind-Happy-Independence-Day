@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Independence Day </title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Inline tricolor favicon -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="40" fill="%23FF9933"/><rect y="40" width="120" height="40" fill="%23FFFFFF"/><rect y="80" width="120" height="40" fill="%23149639"/><circle cx="60" cy="60" r="10" fill="none" stroke="%23006" stroke-width="3"/></svg>'>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#fff8e1 0%,#e8f5e9 100%);
+      position:relative;overflow-x:hidden;
+    }
+    .floating { position:absolute; font-size:1.8rem; opacity:0.35; pointer-events:none; animation:float 6s ease-in-out infinite; }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+    .container{z-index:10;text-align:center;padding:2rem}
+    .title{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,5vw,4rem);color:#e65100;text-shadow:0 3px 10px rgba(230,81,0,0.15)}
+    .subtitle{margin-top:1rem;color:#0b6623;font-size:clamp(1rem,3vw,1.3rem);font-weight:500}
+    .btn{
+      margin-top:2rem;
+      padding:14px 36px;border-radius:50px;border:2px solid rgba(0,0,0,0.06);
+      background:linear-gradient(90deg,#ff9933,#ffb84d);color:white;font-weight:600;cursor:pointer;
+      box-shadow:0 10px 30px rgba(20,90,40,0.06);transition:transform .2s ease
+    }
+    .btn:hover{transform:translateY(-3px)}
+    footer{position:fixed;bottom:8px;font-size:.85rem;color:rgba(0,0,0,.45);font-style:italic;right:12px}
+    footer span{color:#e65100}
+  </style>
+</head>
+<body>
+  <div class="floating" style="top:6%;left:6%;">🇮🇳</div>
+  <div class="floating" style="top:18%;right:10%;">✨</div>
+  <div class="floating" style="bottom:12%;left:10%;">🪔</div>
+  <div class="floating" style="bottom:8%;right:14%;">🎆</div>
+
+  <div class="container">
+    <h1 class="title">Happy Independence Day</h1>
+    <p class="subtitle">Celebrate freedom — honor the past, pledge for the future.</p>
+    <button class="btn" onclick="start()">Start the Celebration</button>
+  </div>
+
+  <footer>Made with ❤️ by <span>RAJ KUMAR</span></footer>
+
+  <script>
+    document.querySelectorAll('.floating').forEach((el,i)=>{ el.style.animationDelay=(i*0.5)+'s'; });
+    function start(){ document.querySelector('.btn').style.transform='scale(.98)'; setTimeout(()=>location.href='slide.html',140) }
+  </script>
+</body>
+</html>
